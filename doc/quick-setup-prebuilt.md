@@ -64,9 +64,9 @@ docker compose --profile backend up -d --pull always
 docker compose logs -f
 
 # Track block-builder progress
-docker logs -f block-builder
+docker logs -f --tail 50 block-builder
 # Optional analyzer
-docker logs -f block-builder | docker run -i --rm --entrypoint /app/reorg_analyzer igranetwork/block-builder:v0.2.2
+docker logs -f --tail 50 block-builder | docker run -i --rm --entrypoint /app/reorg_analyzer igranetwork/block-builder:v0.2.2
 ```
 
 #### Common issues
